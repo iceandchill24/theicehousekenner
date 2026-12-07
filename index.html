@@ -398,19 +398,14 @@
   <section id="hotshot" class="alt">
     <div class="wrap">
       <h2>⚡ Hot Shot <em>Ice Delivery</em></h2>
-      <p class="section-intro">Out of ice mid-service or mid-party? Hot Shot is our fast run — 20-lb bags only, priced by how many you order: the more bags, the less per bag. Enter your bags, address, date and time, then tap Send My Hot Shot Order to go straight to payment.</p>
+      <p class="section-intro">Out of ice mid-service or mid-party? Hot Shot is our fast run — 20-lb bags only, minimum 20 bags. For your price, call the Kenner store at (504) 469-3503. Enter your bags, address, date and time, then send your order — we confirm your price and payment by phone.</p>
       <form class="book-card" id="hotshotForm" style="max-width:760px">
         <div class="form-head">How many bags do you need? (20-lb bags)</div>
-        <div class="field"><label for="hsBags">Number of bags *</label><input id="hsBags" type="number" min="1" max="5000" value="20" required></div>
-        <div class="tiers" id="hsTiers" aria-label="Hot Shot price tiers">
-          <span data-min="1" data-max="25">1–25 bags · $6 / bag</span>
-          <span data-min="26" data-max="50">26–50 bags · $5 / bag</span>
-          <span data-min="51">51+ bags · $4 / bag</span>
-        </div>
+        <div class="field"><label for="hsBags">Number of bags * (minimum 20)</label><input id="hsBags" type="number" min="20" max="5000" value="20" required></div>
         <div class="price-box" id="hsPriceBox" role="status" style="display:block">
-          <div style="font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:var(--ice-dark)">Your Hot Shot price — tax included</div>
-          <b id="hsPriceBig">$131.70 total — taxes included</b>
-          <div id="hsPriceDetail" style="color:var(--muted);font-size:14.5px"></div>
+          <div style="font-weight:700;letter-spacing:.1em;font-size:12px;text-transform:uppercase;color:var(--ice-dark)">Your Hot Shot price</div>
+          <b id="hsPriceBig">Call for pricing — (504) 469-3503</b>
+          <div id="hsPriceDetail" style="color:var(--muted);font-size:14.5px">Enter how many 20-lb bags you need (minimum 20). For your price, call the Kenner store at (504) 469-3503.</div>
         </div>
         <div class="form-head">Where is it going?</div>
         <div class="field"><label for="hsAddress">Delivery address *</label><input id="hsAddress" required placeholder="Street address, city"></div>
@@ -432,14 +427,14 @@
         </div>
         <div class="field"><label for="hsNotes">Anything else?</label><textarea id="hsNotes" placeholder="Gate code, dock door, who to ask for…"></textarea></div>
         <button class="btn btn-primary" type="submit" style="width:100%">Send My Hot Shot Order →</button>
-        <p class="note" style="margin:10px 0 0;text-align:center">Next step after this button: the payment page, with your total (tax included) ready to pay.</p>
+        <p class="note" style="margin:10px 0 0;text-align:center">Next step after this button: we call you to confirm your price, then you pay by phone or card.</p>
       </form>
 
       <!-- HOT SHOT PAYMENT PAGE -->
       <div class="book-card" id="hsPayment" style="display:none;max-width:760px;margin-top:20px" aria-label="Hot Shot payment page">
         <div class="pay-steps" aria-label="Checkout progress"><span>1 · Order details</span><span class="on">2 · Payment</span></div>
         <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:34px;text-transform:uppercase;margin:0 0 6px;line-height:1">Payment</h3>
-        <p style="margin:0 0 18px;color:var(--muted)">Your Hot Shot order is in — here it is one more time before you pay. Check the bags, address, date and time, then pay the total below.</p>
+        <p style="margin:0 0 18px;color:var(--muted)">Your Hot Shot order is in — here it is one more time. Check the bags, address, date and time, then call the store to confirm your price and pay.</p>
         <div class="pay-summary">
           <dl>
             <dt>Ice</dt><dd id="hsPayIce">—</dd>
@@ -449,7 +444,7 @@
             <dt>Phone</dt><dd id="hsPayPhone">—</dd>
           </dl>
         </div>
-        <div class="pay-total"><div><span>Total due — tax included</span><b id="hsPayTotal">$0.00</b></div><div id="hsPayTotalDetail" style="color:var(--muted);font-size:14px;text-align:right"></div></div>
+        <div class="pay-total"><div><span>Your price</span><b id="hsPayTotal">Call for pricing</b></div><div id="hsPayTotalDetail" style="color:var(--muted);font-size:14px;text-align:right"></div></div>
         <form id="hsPayForm" novalidate>
           <div class="form-head">Pay by card</div>
           <p class="pay-error" id="hsPayError" role="alert"></p>
@@ -464,7 +459,7 @@
           <p class="note" style="margin:10px 0 0;text-align:center">🔒 Secure card payment. Your delivery is scheduled for the date and time above once payment goes through.</p>
           <div id="hsPayDone" role="status" style="display:none;background:var(--ice-pale);border:1px solid var(--ice);border-radius:14px;padding:18px;margin-top:16px">
             <b>Almost there — one quick step to finish paying</b>
-            <p style="margin:8px 0 14px">Online card charging turns on as soon as the store's Stripe account is connected to this page. To complete this payment right now and get your Hot Shot run rolling, call the Kenner store and pay over the phone — your order total is <b id="hsPayDoneTotal"></b>.</p>
+            <p style="margin:8px 0 14px">To complete this order right now and get your Hot Shot run rolling, call the Kenner store to confirm your price and pay over the phone.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap">
               <a class="btn btn-blue" href="tel:+15044693503">📞 Pay By Phone — (504) 469-3503</a>
               <a class="btn btn-ghost" id="hsMail" href="#" style="color:var(--navy);border-color:var(--navy)">✉️ Email This Order</a>
@@ -1285,27 +1280,16 @@
   qDays.addEventListener('input',syncTrailerPrice);
   syncTrailerPrice();
 
-  // Hot Shot Ice Delivery: 20-lb bags only, no size choice. Tiers: 1-25 bags $6/bag, 26-50 bags $5/bag, 51+ bags $4/bag
+  // Hot Shot Ice Delivery: 20-lb bags only, minimum 20 bags. No published price — call for pricing: (504) 469-3503
   var hsBags=document.getElementById('hsBags'),
       hsBig=document.getElementById('hsPriceBig'), hsDetail=document.getElementById('hsPriceDetail');
-  function hsPer(n){ return n>=51?4:(n>=26?5:(n>=1?6:0)); }
-  var HS_TAX=0.0975; // Kenner sales tax: 5% Louisiana state + 4.75% Jefferson Parish
   function syncHs(){
-    var n=Math.max(0, parseInt(hsBags.value||'0',10));
-    var per=hsPer(n), sub=per*n, tax=sub*HS_TAX, total=sub+tax;
-    var chips=document.querySelectorAll('#hsTiers span');
-    for(var i=0;i<chips.length;i++){
-      var mn=parseInt(chips[i].getAttribute('data-min'),10), mx=parseInt(chips[i].getAttribute('data-max')||'999999',10);
-      if(n>=mn && n<=mx) chips[i].classList.add('on'); else chips[i].classList.remove('on');
-    }
-    if(!n){ hsBig.textContent='$0.00 total'; hsDetail.textContent='Enter how many 20-lb bags you need — the price per bag drops as you order more. The total shown includes 9.75% Kenner sales tax.'; return {n:0,per:0,sub:0,tax:0,total:0}; }
-    hsBig.textContent='$'+total.toFixed(2)+' total — taxes included';
-    var d=n+' x 20-lb bags at $'+per+' per bag = $'+sub.toFixed(2)+' + $'+tax.toFixed(2)+' tax (9.75%) = $'+total.toFixed(2)+' with tax included.';
-    if(per===6) d+=' Order '+(26-n)+' more bag'+((26-n)===1?'':'s')+' and the price drops to $5 per bag.';
-    else if(per===5) d+=' Order '+(51-n)+' more bag'+((51-n)===1?'':'s')+' and the price drops to $4 per bag.';
-    else d+=' That\u2019s our best price — $4 per bag.';
-    hsDetail.textContent=d;
-    return {n:n,per:per,sub:sub,tax:tax,total:total};
+    var n=parseInt(hsBags.value||'0',10);
+    if(isNaN(n)) n=0;
+    if(n>0 && n<20){ hsBig.textContent='Minimum order is 20 bags'; hsDetail.textContent='Hot Shot runs start at 20 bags (20-lb bags). For your price, call the Kenner store at (504) 469-3503.'; return {n:n}; }
+    hsBig.textContent='Call for pricing — (504) 469-3503';
+    hsDetail.textContent=n>0?(n+' x 20-lb bags. Call the Kenner store at (504) 469-3503 for your price — we confirm price and payment on the call.'):'Enter how many 20-lb bags you need (minimum 20). For your price, call the Kenner store at (504) 469-3503.';
+    return {n:n};
   }
   hsBags.addEventListener('input',syncHs); syncHs();
   // Hot Shot date: Sundays are blocked — no Sunday delivery
@@ -1355,6 +1339,7 @@
     }
     var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
     var m=syncHs();
+    if(!m.n || m.n<20){ hsBags.scrollIntoView({behavior:'smooth',block:'center'}); hsBags.focus({preventScroll:true}); return; }
     var lines=[
       'HOT SHOT ICE DELIVERY ORDER',
       'Name: '+v('hsName'),
@@ -1362,24 +1347,22 @@
       'Deliver to: '+v('hsAddress'),
       v('hsDate')?'Delivery date: '+v('hsDate'):null,
       v('hsTime')?'Delivery time: '+v('hsTime'):null,
-      'Ice: '+m.n+' x 20-lb bags at $'+m.per+' per bag = $'+m.sub.toFixed(2),
-      'Sales tax (9.75%): $'+m.tax.toFixed(2),
-      'TOTAL (tax included): $'+m.total.toFixed(2),
+      'Ice: '+m.n+' x 20-lb bags',
+      'Price: Call for pricing — (504) 469-3503',
       v('hsNotes')?'Notes: '+v('hsNotes'):null
     ].filter(Boolean).join('\n');
     // Send My Hot Shot Order -> go straight to the payment page
     window.__hsOrderLines=lines;
-    document.getElementById('hsPayIce').textContent=m.n+' x 20-lb bags at $'+m.per+' per bag = $'+m.sub.toFixed(2);
+    document.getElementById('hsPayIce').textContent=m.n+' x 20-lb bags — price confirmed by phone';
     document.getElementById('hsPayAddress').textContent=v('hsAddress');
     document.getElementById('hsPayWhen').textContent=(v('hsDate')||'')+(v('hsTime')?(' at '+v('hsTime')):'');
     document.getElementById('hsPayName').textContent=v('hsName');
     document.getElementById('hsPayPhone').textContent=v('hsPhone');
-    document.getElementById('hsPayTotal').textContent='$'+m.total.toFixed(2);
-    document.getElementById('hsPayTotalDetail').innerHTML='$'+m.sub.toFixed(2)+' ice<br>+$'+m.tax.toFixed(2)+' tax (9.75%)';
-    document.getElementById('hsPayBtn').textContent='Pay $'+m.total.toFixed(2)+' →';
-    document.getElementById('hsPayDoneTotal').textContent='$'+m.total.toFixed(2);
+    document.getElementById('hsPayTotal').textContent='Call for pricing';
+    document.getElementById('hsPayTotalDetail').innerHTML='Call the Kenner store at (504) 469-3503<br>to confirm your price and pay';
+    document.getElementById('hsPayBtn').textContent='Confirm Order →';
     var mail=document.getElementById('hsMail');
-    if(mail) mail.href='mailto:?subject='+encodeURIComponent('Hot Shot Ice Delivery - '+m.n+' bags ($'+m.total.toFixed(2)+' incl. tax)')+'&body='+encodeURIComponent(lines+'\n\nPlease confirm and send it out. Thank you!');
+    if(mail) mail.href='mailto:?subject='+encodeURIComponent('Hot Shot Ice Delivery - '+m.n+' bags')+'&body='+encodeURIComponent(lines+'\n\nPlease confirm and send it out. Thank you!');
     var payDone=document.getElementById('hsPayDone'); if(payDone) payDone.style.display='none';
     var payErr=document.getElementById('hsPayError'); if(payErr) payErr.style.display='none';
     hsForm.style.display='none';
